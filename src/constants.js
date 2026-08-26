@@ -29,7 +29,7 @@ import signalrLogo from "./assets/tech_logo/signalr.png";
 import restapiLogo from "./assets/tech_logo/restapi.png";
 import jwtLogo from "./assets/tech_logo/jwt.png";
 import sqlserverLogo from "./assets/tech_logo/sqlserver.png";
-import hashtagLogo from "./assets/tech_logo/hashtag.png";
+// import hashtagLogo from "./assets/tech_logo/hashtag.png";
 
 // Experience Section Logo's
 import i_soft from "./assets/company_logo/i-soft.png";
@@ -131,7 +131,26 @@ export const experiences = [
     ],
   },
   {
-    id: 2,
+  id: 2,
+  img: i_soft,
+  role: "Full Stack Developer Intern",
+  company: "I-Soft Software Solution",
+  date: "August 2024 - January 2025",
+  desc: "Contributed to web application development using C#, ASP.NET Core, JavaScript, HTML, CSS, Bootstrap, REST APIs, Entity Framework Core, and SQL Server, working on CRUD operations, debugging, testing, and UI improvements.",
+  skills: [
+    "C#",
+    "ASP.NET Core",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Bootstrap",
+    "REST APIs",
+    "Entity Framework Core",
+    "SQL Server",
+  ],
+},
+  {
+    id: 3,
     img: profound,
     role: "MERN Stack Trainee",
     company: "Profound Edutech Private Limited",
@@ -150,7 +169,7 @@ export const experiences = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     img: profound,
     role: ".Net Core Trainee",
     company: "Profound Edutech Private Limited",
@@ -168,7 +187,7 @@ export const experiences = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     img: yamoons,
     role: ".Net Developer Intern",
     company: "Yamoons Software",
