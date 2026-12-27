@@ -1,5 +1,4 @@
-import React from "react";
-import { education } from "../../constants"; // Import the education data
+import { education } from "../../constants";
 
 const Education = () => {
   return (
@@ -10,7 +9,7 @@ const Education = () => {
       {/* Section Title */}
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-white">EDUCATION</h2>
-        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full"></div>
+        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full" />
         <p className="text-gray-400 mt-3 text-sm md:text-base max-w-xl mx-auto">
           My education has been a journey of learning and development. Here are
           the details of my academic background
@@ -20,7 +19,10 @@ const Education = () => {
       {/* Timeline */}
       <div className="relative">
         {/* Vertical line (desktop only) */}
-        <div className="hidden sm:block absolute left-1/2 transform -translate-x-1/2 w-[2px] bg-gray-600 h-full"></div>
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute left-1/2 -translate-x-1/2 w-[2px] bg-gray-600 h-full"
+        />
 
         {education.map((edu, index) => (
           <div
@@ -30,18 +32,20 @@ const Education = () => {
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute sm:left-1/2 left-5 sm:transform -translate-x-1/2 bg-gray-900 border-2 border-purple-500 w-10 h-10 sm:w-12 sm:h-12 rounded-full justify-center items-center shadow-md z-10 hidden sm:flex">
+            <div className="hidden sm:flex absolute sm:left-1/2 sm:-translate-x-1/2 bg-gray-900 border-2 border-purple-500 w-10 h-10 sm:w-12 sm:h-12 rounded-full justify-center items-center shadow-md z-10">
               <img
                 src={edu.img}
                 alt={edu.school}
-                className="w-7 h-7 sm:w-8 sm:h-8 object-cover rounded-full select-none"
+                loading="lazy"
+                decoding="async"
+                className="w-7 h-7 sm:w-8 sm:h-8 object-cover rounded-full"
               />
             </div>
 
             {/* Card */}
             <div
-              className={`relative w-full sm:max-w-sm mt-8 sm:mt-0 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-700 bg-gray-900 hover:scale-[1.01] transition-transform duration-300 select-none ${
-                index % 2 === 0 ? "sm:ml-16 text-left" : "sm:mr-16 text-left"
+              className={`relative w-full sm:max-w-sm mt-8 sm:mt-0 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-700 bg-gray-900 hover:scale-[1.01] transition-transform duration-300 text-left ${
+                index % 2 === 0 ? "sm:ml-16" : "sm:mr-16"
               }`}
             >
               {/* Header */}
@@ -50,6 +54,8 @@ const Education = () => {
                   <img
                     src={edu.img}
                     alt={edu.school}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>

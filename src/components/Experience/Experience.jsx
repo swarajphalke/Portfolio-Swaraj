@@ -1,5 +1,4 @@
-import React from "react";
-import { experiences } from "../../constants"; // Import your data
+import { experiences } from "../../constants";
 
 const Experience = () => {
   return (
@@ -12,7 +11,7 @@ const Experience = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-white">
           EXPERIENCE
         </h2>
-        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full"></div>
+        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full" />
         <p className="text-gray-400 mt-3 text-sm md:text-base max-w-xl mx-auto">
           A collection of my work experience and the roles I have taken in
           various organizations
@@ -22,7 +21,10 @@ const Experience = () => {
       {/* Timeline */}
       <div className="relative">
         {/* Vertical line (desktop only) */}
-        <div className="hidden sm:block absolute left-1/2 transform -translate-x-1/2 w-[2px] bg-gray-600 h-full"></div>
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute left-1/2 -translate-x-1/2 w-[2px] bg-gray-600 h-full"
+        />
 
         {experiences.map((experience, index) => (
           <div
@@ -32,18 +34,20 @@ const Experience = () => {
             }`}
           >
             {/* Timeline Circle */}
-            <div className="absolute sm:left-1/2 left-5 sm:transform -translate-x-1/2 bg-gray-900 border-2 border-purple-500 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex justify-center items-center shadow-md z-10 hidden sm:flex">
+            <div className="hidden sm:flex absolute sm:left-1/2 sm:-translate-x-1/2 bg-gray-900 border-2 border-purple-500 w-10 h-10 sm:w-12 sm:h-12 rounded-full justify-center items-center shadow-md z-10">
               <img
                 src={experience.img}
                 alt={experience.company}
-                className="w-7 h-7 sm:w-8 sm:h-8 object-cover rounded-full select-none"
+                loading="lazy"
+                decoding="async"
+                className="w-7 h-7 sm:w-8 sm:h-8 object-cover rounded-full"
               />
             </div>
 
             {/* Card */}
             <div
-              className={`relative w-full sm:max-w-sm mt-8 sm:mt-0 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-700 bg-gray-900 hover:scale-[1.01] transition-transform duration-300 select-none ${
-                index % 2 === 0 ? "sm:ml-16 text-left" : "sm:mr-16 text-left"
+              className={`relative w-full sm:max-w-sm mt-8 sm:mt-0 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-700 bg-gray-900 hover:scale-[1.01] transition-transform duration-300 text-left ${
+                index % 2 === 0 ? "sm:ml-16" : "sm:mr-16"
               }`}
             >
               {/* Header */}
@@ -52,6 +56,8 @@ const Experience = () => {
                   <img
                     src={experience.img}
                     alt={experience.company}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -76,11 +82,11 @@ const Experience = () => {
               {/* Skills */}
               <div className="mt-3">
                 <h5 className="font-medium text-white text-sm">Skills:</h5>
-                <ul className="flex flex-wrap mt-1">
-                  {experience.skills.map((skill, index) => (
+                <ul className="flex flex-wrap gap-2 mt-2">
+                  {experience.skills.map((skill) => (
                     <li
-                      key={index}
-                      className="bg-purple-600/80 text-white px-2 py-1 text-xs rounded-md mr-2 mb-2 border border-purple-400"
+                      key={skill}
+                      className="bg-purple-600/80 text-white px-2 py-1 text-xs rounded-md border border-purple-400"
                     >
                       {skill}
                     </li>

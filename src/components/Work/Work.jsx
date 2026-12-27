@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import { projects } from "../../constants";
 
 const Work = () => {
@@ -6,6 +6,24 @@ const Work = () => {
 
   const handleOpenModal = (project) => setSelectedProject(project);
   const handleCloseModal = () => setSelectedProject(null);
+
+  // Close on Escape and lock background scroll while modal is open
+  useEffect(() => {
+    if (!selectedProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") handleCloseModal();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedProject]);
 
   return (
     <section
@@ -15,7 +33,7 @@ const Work = () => {
       {/* Section Title */}
       <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-white">PROJECTS</h2>
-        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full"></div>
+        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full" />
         <p className="text-gray-400 mt-3 text-sm md:text-base max-w-xl mx-auto">
           A showcase of the projects I have worked on, highlighting my skills
           and experience in various technologies
@@ -23,34 +41,37 @@ const Work = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 select-none">
+      <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <div
+          <button
             key={project.id}
+            type="button"
             onClick={() => handleOpenModal(project)}
-            className="border border-gray-700 bg-gray-900 rounded-xl shadow-lg overflow-hidden cursor-pointer hover:scale-[1.02] hover:shadow-purple-500/40 transition-transform duration-300"
+            className="text-left flex flex-col border border-gray-700 bg-gray-900 rounded-xl shadow-lg overflow-hidden cursor-pointer hover:scale-[1.02] hover:shadow-purple-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 transition-all duration-300"
           >
             {/* Thumbnail */}
-            <div className="p-3">
+            <div className="p-3 w-full">
               <img
                 src={project.image}
                 alt={project.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-40 object-cover rounded-lg"
               />
             </div>
 
             {/* Content */}
-            <div className="p-4">
+            <div className="p-4 flex flex-col flex-grow w-full">
               <h3 className="text-lg md:text-xl font-semibold text-white mb-2">
                 {project.title}
               </h3>
               <p className="text-gray-400 text-sm line-clamp-3 mb-3">
                 {project.description}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag, index) => (
+              <div className="flex flex-wrap gap-2 mt-auto">
+                {project.tags.map((tag) => (
                   <span
-                    key={index}
+                    key={tag}
                     className="bg-[#251f38] text-xs font-semibold text-purple-400 rounded-md px-2 py-1"
                   >
                     {tag}
@@ -58,18 +79,30 @@ const Work = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
+
       {/* Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4 overflow-y-auto select-none">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={handleCloseModal}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto"
+        >
           {/* Modal Container */}
-          <div className="relative bg-[#1a1a2e] rounded-xl shadow-2xl w-full max-w-xl mx-auto my-8">
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-[#1a1a2e] border border-gray-700/80 rounded-xl shadow-2xl w-full max-w-xl mx-auto my-8 animate-modal-in"
+          >
             {/* Close Button */}
             <button
+              type="button"
               onClick={handleCloseModal}
-              className="absolute top-2 right-2 sm:top-4 sm:right-4 text-white text-3xl sm:text-2xl font-bold hover:text-purple-500 transition bg-black/40 hover:bg-black/60 rounded-full w-9 h-9 flex items-center justify-center"
+              aria-label="Close project details"
+              className="absolute top-3 right-3 text-white text-2xl font-bold hover:text-purple-400 transition bg-black/50 hover:bg-black/70 rounded-full w-9 h-9 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
             >
               &times;
             </button>
@@ -86,19 +119,22 @@ const Work = () => {
               </div>
 
               {/* Details */}
-              <div className="p-5">
-                <h3 className="text-lg md:text-xl font-semibold text-white mb-3">
+              <div className="p-5 sm:p-6">
+                <h3
+                  id="project-modal-title"
+                  className="text-lg md:text-xl font-semibold text-white mb-3"
+                >
                   {selectedProject.title}
                 </h3>
-                <p className="text-gray-400 text-sm md:text-base mb-4 leading-relaxed">
+                <p className="text-gray-300 text-sm md:text-base mb-4 leading-relaxed">
                   {selectedProject.description}
                 </p>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {selectedProject.tags.map((tag, index) => (
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {selectedProject.tags.map((tag) => (
                     <span
-                      key={index}
+                      key={tag}
                       className="bg-[#251f38] text-xs font-semibold text-purple-400 rounded-md px-2 py-1"
                     >
                       {tag}
@@ -112,7 +148,7 @@ const Work = () => {
                     href={selectedProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-gray-800 hover:bg-purple-800 text-gray-300 px-3 py-2 rounded-lg text-sm font-semibold text-center transition"
+                    className="w-1/2 bg-gray-800 hover:bg-purple-800 text-gray-200 px-3 py-2.5 rounded-lg text-sm font-semibold text-center transition"
                   >
                     View Code
                   </a>
@@ -120,7 +156,7 @@ const Work = () => {
                     href={selectedProject.webapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-1/2 bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg text-sm font-semibold text-center transition"
+                    className="w-1/2 bg-purple-600 hover:bg-purple-700 text-white px-3 py-2.5 rounded-lg text-sm font-semibold text-center transition"
                   >
                     View Live
                   </a>

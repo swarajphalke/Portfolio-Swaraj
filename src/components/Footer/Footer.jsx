@@ -1,10 +1,23 @@
-import React from "react";
 import { FaLinkedin, FaInstagram, FaGithub } from "react-icons/fa";
 import { useNavigate, useLocation } from "react-router-dom";
+import { navItems, socialLinks } from "../../constants";
+
+const iconMap = {
+  GitHub: FaGithub,
+  LinkedIn: FaLinkedin,
+  Instagram: FaInstagram,
+};
+
+const footerLinks = [
+  ...navItems,
+  { id: "certifications", label: "Certifications" },
+  { id: "contact", label: "Contact" },
+];
 
 const Footer = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const currentYear = new Date().getFullYear();
 
   const handleClick = (id) => {
     if (id === "certifications") {
@@ -12,61 +25,57 @@ const Footer = () => {
       return;
     }
 
-    // Scroll from other pages
     if (location.pathname !== "/") {
       navigate("/", { state: { scrollTo: id } });
       return;
     }
 
-    // Scroll on homepage
     const section = document.getElementById(id);
     if (section) section.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <footer className="text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw]">
+    <footer className="relative z-10 text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw] border-t border-white/5">
       <div className="container mx-auto text-center">
-        <h2 className="text-xl font-semibold text-purple-500 select-none">Swaraj Phalke</h2>
+        <h2 className="text-xl font-semibold text-purple-500">Swaraj Phalke</h2>
 
-        <nav className="flex flex-wrap justify-center space-x-4 sm:space-x-6 mt-4 select-none">
-          {[
-            { name: "About", id: "about" },
-            { name: "Skills", id: "skills" },
-            { name: "Experience", id: "experience" },
-            { name: "Projects", id: "projects" },
-            { name: "Education", id: "education" },
-            { name: "Certifications", id: "certifications" },
-            { name: "Contact", id: "contact" },
-          ].map((item, index) => (
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mt-4"
+        >
+          {footerLinks.map((item) => (
             <button
-              key={index}
+              key={item.id}
+              type="button"
               onClick={() => handleClick(item.id)}
-              className="hover:text-purple-500 text-sm sm:text-base my-1"
+              className="hover:text-purple-500 transition-colors text-sm sm:text-base my-1"
             >
-              {item.name}
+              {item.label}
             </button>
           ))}
         </nav>
 
-        <div className="flex flex-wrap justify-center space-x-4 mt-6">
-          {[
-            { icon: <FaGithub />, link: "https://github.com/SwarajPhalke" },
-            { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/swaraj-phalke-b5539b220" },
-            { icon: <FaInstagram />, link: "https://www.instagram.com/swarajphalke_/" },
-          ].map((item, index) => (
-            <a
-              key={index}
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
-            >
-              {item.icon}
-            </a>
-          ))}
+        <div className="flex flex-wrap justify-center space-x-5 mt-6">
+          {socialLinks.map((item) => {
+            const Icon = iconMap[item.name];
+            return (
+              <a
+                key={item.name}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit Swaraj Phalke on ${item.name}`}
+                className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
+              >
+                <Icon />
+              </a>
+            );
+          })}
         </div>
 
-        <p className="text-sm text-gray-400 mt-6">© 2025 Swaraj Phalke. All rights reserved.</p>
+        <p className="text-sm text-gray-400 mt-6">
+          © {currentYear} Swaraj Phalke. All rights reserved.
+        </p>
       </div>
     </footer>
   );

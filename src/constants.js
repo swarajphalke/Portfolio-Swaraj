@@ -29,12 +29,20 @@ import signalrLogo from "./assets/tech_logo/signalr.png";
 import restapiLogo from "./assets/tech_logo/restapi.png";
 import jwtLogo from "./assets/tech_logo/jwt.png";
 import sqlserverLogo from "./assets/tech_logo/sqlserver.png";
-// import hashtagLogo from "./assets/tech_logo/hashtag.png";
+import csharpLogo from "./assets/tech_logo/csharp.png";
+import postgreLogo from "./assets/tech_logo/postgre.png";
+import figmaLogo from "./assets/tech_logo/figma.png";
+
+import { FaAngular, FaDatabase, FaDocker } from "react-icons/fa";
+import { SiDotnet, SiSwagger } from "react-icons/si";
+import { VscAzureDevops } from "react-icons/vsc";
+import { TbFilterCode, TbTopologyStar3 } from "react-icons/tb";
 
 // Experience Section Logo's
 import i_soft from "./assets/company_logo/i-soft.png";
 import profound from "./assets/company_logo/profound.png";
 import yamoons from "./assets/company_logo/yamoons.png";
+import senwell from "./assets/company_logo/senwell.jpg";
 
 // Education Section Logo's
 import agceLogo from "./assets/education_logo/agce_logo.png";
@@ -50,6 +58,29 @@ import todolistLogo from "./assets/work_logo/todo_list.png";
 import notetakerLogo from "./assets/work_logo/note_taker.png";
 import swarioLogo from "./assets/work_logo/swario.png";
 
+export const navItems = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+];
+
+export const socialLinks = [
+  {
+    name: "GitHub",
+    url: "https://github.com/swarajphalke",
+  },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/swaraj-phalke-b5539b220/",
+  },
+  {
+    name: "Instagram",
+    url: "https://www.instagram.com/swarajphalke_/",
+  },
+];
+
 export const SkillsInfo = [
   {
     title: "Frontend",
@@ -60,6 +91,7 @@ export const SkillsInfo = [
       { name: "JavaScript", logo: javascriptLogo },
       { name: "TypeScript", logo: typescriptLogo },
       { name: "React JS", logo: reactjsLogo },
+      { name: "Angular", icon: FaAngular, color: "#dd0031" },
       { name: "Next JS", logo: nextjsLogo },
       { name: "Redux", logo: reduxLogo },
       { name: "Tailwind CSS", logo: tailwindcssLogo },
@@ -70,92 +102,109 @@ export const SkillsInfo = [
   {
     title: "Backend",
     skills: [
+      { name: "C#", logo: csharpLogo },
       { name: "ASP.NET Core", logo: aspnetcoreLogo },
+      { name: "ASP.NET Web API", icon: SiDotnet, color: "#512bd4" },
       { name: "ASP.NET MVC", logo: aspnetmvcLogo },
       { name: "Entity Framework", logo: entityframeworkLogo },
       { name: "SignalR", logo: signalrLogo },
-      { name: "Node JS", logo: nodejsLogo },
-      { name: "Express JS", logo: expressjsLogo },
+      { name: "LINQ", icon: TbFilterCode, color: "#a855f7" },
+      { name: "Microservices", icon: TbTopologyStar3, color: "#38bdf8" },
       { name: "REST APIs", logo: restapiLogo },
       { name: "JWT", logo: jwtLogo },
+      { name: "Node JS", logo: nodejsLogo },
+      { name: "Express JS", logo: expressjsLogo },
     ],
   },
   {
     title: "Databases",
     skills: [
       { name: "SQL Server", logo: sqlserverLogo },
-      { name: "MongoDB", logo: mongodbLogo },
       { name: "MySQL", logo: mysqlLogo },
+      { name: "PostgreSQL", logo: postgreLogo },
+      { name: "MongoDB", logo: mongodbLogo },
       { name: "Firebase", logo: firebaseLogo },
+      { name: "SSMS", icon: FaDatabase, color: "#cc2927" },
     ],
   },
   {
     title: "Tools",
     skills: [
+      { name: "Azure DevOps", icon: VscAzureDevops, color: "#0078d7" },
+      { name: "Visual Studio", logo: visualstudioLogo },
+      { name: "VS Code", logo: vscodeLogo },
       { name: "Git", logo: gitLogo },
       { name: "GitHub", logo: githubLogo },
-      { name: "VS Code", logo: vscodeLogo },
-      { name: "Visual Studio", logo: visualstudioLogo },
       { name: "Postman", logo: postmanLogo },
+      { name: "Swagger", icon: SiSwagger, color: "#85ea2d" },
+      { name: "Docker", icon: FaDocker, color: "#2496ed" },
+      { name: "Figma", logo: figmaLogo },
       { name: "Vercel", logo: vercelLogo },
       { name: "Render", logo: renderLogo },
     ],
   },
-  
 ];
 
 export const experiences = [
   {
-    id: 0,
-    img: i_soft,
-    role: "Frontend Developer",
-    company: "I-Soft Software Solution",
-    date: "January 2023 - March 2023",
-    desc: "Built and deployed responsive web applications using HTML, CSS and JavaScript enhancing UI performance by 30%. Optimized responsiveness and reduced load time by 30%, while improving SEO and accessibility, which led to a 15% increase in website traffic.",
-    skills: ["HTML", "CSS", "Bootstrap", "JavaScript", "Git", "GitHub"],
-  },
-  {
-    id: 1,
-    img: i_soft,
-    role: "JavaScript Developer",
-    company: "I-Soft Software Solution",
-    date: "March 2024 - April 2024",
-    desc: "Developed interactive and responsive web applications using HTML, CSS and JavaScript enhancing UI performance by 30%. Optimized the codebase to reduce load time by 25%, and collaborated with designers and backend teams to ensure seamless cross-platform functionality.",
+    id: 6,
+    img: senwell,
+    role: "Software Developer Trainee",
+    company: "Senwell Solutions Pvt. Ltd.",
+    date: "September 2026 - Present",
+    desc: "Contributing to enterprise apps TnR and FareWorks for US-based mobility and airline clients. Building full-stack features with C#, ASP.NET Core, React.js, Angular, SQL Server, and MySQL in a microservices environment using Azure DevOps and VDI.",
     skills: [
-      "HTML",
-      "CSS",
-      "Bootstrap",
-      "Tailwind CSS",
-      "JavaScript",
-      "JQuery",
+      "C#",
+      "ASP.NET Core",
+      "React.js",
+      "Angular",
+      "SQL Server",
+      "MySQL",
+      "Microservices",
+      "Azure DevOps",
+      "VDI",
     ],
   },
   {
-  id: 2,
-  img: i_soft,
-  role: "Full Stack Developer Intern",
-  company: "I-Soft Software Solution",
-  date: "August 2024 - January 2025",
-  desc: "Contributed to web application development using C#, ASP.NET Core, JavaScript, HTML, CSS, Bootstrap, REST APIs, Entity Framework Core, and SQL Server, working on CRUD operations, debugging, testing, and UI improvements.",
-  skills: [
-    "C#",
-    "ASP.NET Core",
-    "JavaScript",
-    "HTML",
-    "CSS",
-    "Bootstrap",
-    "REST APIs",
-    "Entity Framework Core",
-    "SQL Server",
-  ],
-},
+    id: 5,
+    img: yamoons,
+    role: ".Net Developer Intern",
+    company: "Yamoons Software",
+    date: "July 2025 - January 2026",
+    desc: "Built and deployed .NET billing software using HTML and CSS, boosting billing efficiency by 35% and cutting manual errors by 40%. Successfully installed and supported the solution for Ethicus Pose, Minnis Foods, and 5+ other business clients.",
+    skills: [
+      ".NET",
+      "ASP.NET",
+      "C#",
+      "Billing Softwares",
+      "Client Implementation",
+    ],
+  },
+  {
+    id: 4,
+    img: profound,
+    role: ".Net Core Trainee",
+    company: "Profound Edutech Private Limited",
+    date: "May 2025 - July 2025",
+    desc: "Completed ASP.NET Core and .NET Core training, building secure web applications with C#. Gained hands-on experience in MVC architecture, REST APIs, Entity Framework, and SQL Server integration while following modern software coding standards.",
+    skills: [
+      ".NET Core",
+      "ASP.NET Core",
+      "C#",
+      "MVC Architecture",
+      "Entity Framework",
+      "REST API Development",
+      "SQL Server",
+      "Web Application Development",
+    ],
+  },
   {
     id: 3,
     img: profound,
     role: "MERN Stack Trainee",
     company: "Profound Edutech Private Limited",
     date: "March 2025 - June 2025",
-    desc: "Completed Diploma in MERN Stack training, gaining hands-on experience in building full-stack web applications using MongoDB, Express.js, React.js, and Node.js. Developed responsive front-end interfaces and RESTful APIs while following modern development practices and version control workflows.",
+    desc: "Completed a Diploma in MERN Stack, building full-stack web applications with MongoDB, Express.js, React.js, and Node.js. Created responsive UIs and RESTful APIs while applying modern development practices, clean code, and Git version workflows.",
     skills: [
       "MongoDB",
       "Express.js",
@@ -169,37 +218,48 @@ export const experiences = [
     ],
   },
   {
-    id: 4,
-    img: profound,
-    role: ".Net Core Trainee",
-    company: "Profound Edutech Private Limited",
-    date: "May 2025 - July 2025",
-    desc: "Completed training in .NET Core and ASP.NET Core, building secure and scalable web applications using C#. Gained hands-on experience in MVC architecture, REST API development, Entity Framework, and database integration while following modern coding standards.",
+    id: 2,
+    img: i_soft,
+    role: "Full Stack Developer Intern",
+    company: "I-Soft Software Solution",
+    date: "August 2024 - January 2025",
+    desc: "Contributed to full-stack web applications using C#, ASP.NET Core, JavaScript, HTML, CSS, Bootstrap, Entity Framework Core, and SQL Server. Handled REST API development, CRUD operations, debugging, testing, and responsive UI enhancements daily.",
     skills: [
-      ".NET Core",
-      "ASP.NET Core",
       "C#",
-      "MVC Architecture",
-      "Entity Framework",
-      "REST API Development",
+      "ASP.NET Core",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "REST APIs",
+      "Entity Framework Core",
       "SQL Server",
-      "Web Application Development",
     ],
   },
   {
-    id: 5,
-    img: yamoons,
-    role: ".Net Developer Intern",
-    company: "Yamoons Software",
-    date: "July 2025 - January 2026",
-    desc: "Developed and deployed Billing Software using .NET, HTML, and CSS, improving billing efficiency by 35% and reducing manual errors by 40%. Successfully implemented and installed the solution for Ethicus Pose and 5+ clients, including Minnis Foods, ensuring 100% successful deployment and client satisfaction.",
+    id: 1,
+    img: i_soft,
+    role: "JavaScript Developer",
+    company: "I-Soft Software Solution",
+    date: "March 2024 - April 2024",
+    desc: "Developed interactive, responsive web applications using HTML, CSS, and JavaScript, boosting UI performance by 30%. Refactored code to reduce load times by 25% and collaborated with designers and backend teams for smooth cross-platform delivery.",
     skills: [
-      ".NET",
-      "ASP.NET",
-      "C#",
-      "Billing Softwares",
-      "Client Implementation",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "Tailwind CSS",
+      "JavaScript",
+      "JQuery",
     ],
+  },
+  {
+    id: 0,
+    img: i_soft,
+    role: "Frontend Developer",
+    company: "I-Soft Software Solution",
+    date: "January 2023 - March 2023",
+    desc: "Built and deployed responsive web applications using HTML, CSS, and JavaScript, boosting UI performance by 30%. Reduced load times by 30% while improving SEO and accessibility, driving a 15% increase in overall website traffic and engagement.",
+    skills: ["HTML", "CSS", "Bootstrap", "JavaScript", "Git", "GitHub"],
   },
 ];
 
