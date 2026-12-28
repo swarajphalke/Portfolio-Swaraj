@@ -15,13 +15,16 @@ import Skills from "./components/Skills/Skills";
 import Experience from "./components/Experience/Experience";
 import Work from "./components/Work/Work";
 import Education from "./components/Education/Education";
-import Github from "./components/Github/Github";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 import AmbientBackground from "./components/AmbientBackground";
 import ScrollProgress from "./components/ScrollProgress";
 
+const Github = lazy(() => import("./components/Github/Github"));
 const Certifications = lazy(() => import("./pages/Certifications"));
+const PortfolioAssistant = lazy(() =>
+  import("./components/Assistant/PortfolioAssistant")
+);
 
 // Handles smooth scrolling to sections across routes and scrolling to top on real page changes
 const ScrollManager = () => {
@@ -107,7 +110,9 @@ const Home = () => (
     <Experience />
     <Work />
     <Education />
-    <Github />
+    <Suspense fallback={<div className="h-48" aria-hidden="true" />}>
+      <Github />
+    </Suspense>
     <Contact />
   </main>
 );
@@ -132,6 +137,9 @@ const App = () => {
             </Suspense>
           </div>
           <Footer />
+          <Suspense fallback={null}>
+            <PortfolioAssistant />
+          </Suspense>
         </Router>
       </div>
     </ThemeProvider>

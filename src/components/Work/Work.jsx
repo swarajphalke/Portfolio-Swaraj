@@ -106,7 +106,7 @@ const Work = () => {
           aria-modal="true"
           aria-labelledby="project-modal-title"
           onClick={handleCloseModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 dark:bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}

@@ -112,7 +112,7 @@ const Navbar = () => {
         className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl transition-all duration-300 px-4 sm:px-6 ${
           isScrolled || isOpen
             ? "glass-card border-blue-500/20 shadow-[0_16px_40px_-18px_rgba(15,23,42,0.22)] dark:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.85)] py-3"
-            : "bg-white/40 dark:bg-slate-950/30 border border-transparent py-3.5"
+            : "bg-white/70 dark:bg-slate-950/30 border border-transparent py-3.5"
         }`}
       >
         <div className="flex justify-between items-center">
