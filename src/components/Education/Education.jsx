@@ -1,56 +1,33 @@
 import { education } from "../../constants";
+import SectionHeading from "../SectionHeading";
+import Reveal from "../Reveal";
 
 const Education = () => {
   return (
     <section
       id="education"
-      className="py-16 px-[6vw] md:px-[10vw] lg:px-[14vw] font-sans bg-skills-gradient clip-path-custom-3"
+      className="relative py-20 sm:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 max-w-7xl mx-auto"
     >
-      {/* Section Title */}
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-white">EDUCATION</h2>
-        <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full" />
-        <p className="text-gray-400 mt-3 text-sm md:text-base max-w-xl mx-auto">
-          My education has been a journey of learning and development. Here are
-          the details of my academic background
-        </p>
-      </div>
+      <SectionHeading
+        index="04"
+        eyebrow="Academics"
+        title="Education"
+        subtitle="My academic foundation in Computer Science and Engineering."
+      />
 
-      {/* Timeline */}
-      <div className="relative">
-        {/* Vertical line (desktop only) */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block absolute left-1/2 -translate-x-1/2 w-[2px] bg-gray-600 h-full"
-        />
-
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {education.map((edu, index) => (
-          <div
-            key={edu.id}
-            className={`relative flex flex-col sm:flex-row items-center mb-14 ${
-              index % 2 === 0 ? "sm:justify-end" : "sm:justify-start"
-            }`}
-          >
-            {/* Timeline Circle */}
-            <div className="hidden sm:flex absolute sm:left-1/2 sm:-translate-x-1/2 bg-gray-900 border-2 border-purple-500 w-10 h-10 sm:w-12 sm:h-12 rounded-full justify-center items-center shadow-md z-10">
-              <img
-                src={edu.img}
-                alt={edu.school}
-                loading="lazy"
-                decoding="async"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-cover rounded-full"
+          <Reveal key={edu.id} delay={index * 90} className="h-full">
+            <div className="relative h-full glass-card glass-card-hover rounded-2xl p-6 flex flex-col overflow-hidden">
+              {/* Top accent bar */}
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cyan-400/70 to-emerald-400/70 opacity-75"
               />
-            </div>
 
-            {/* Card */}
-            <div
-              className={`relative w-full sm:max-w-sm mt-8 sm:mt-0 p-4 sm:p-6 rounded-xl shadow-lg border border-gray-700 bg-gray-900 hover:scale-[1.01] transition-transform duration-300 text-left ${
-                index % 2 === 0 ? "sm:ml-16" : "sm:mr-16"
-              }`}
-            >
               {/* Header */}
-              <div className="flex items-center space-x-4">
-                <div className="w-14 h-14 bg-white rounded-md overflow-hidden shadow-sm flex-shrink-0">
+              <div className="flex items-start gap-3.5 mb-4 md:min-h-[4.75rem]">
+                <div className="w-12 h-12 bg-white rounded-xl overflow-hidden shadow-md flex-shrink-0 ring-1 ring-slate-200/20 mt-0.5">
                   <img
                     src={edu.img}
                     alt={edu.school}
@@ -59,31 +36,34 @@ const Education = () => {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold text-white">
-                    {edu.degree}
-                  </h3>
-                  <h4 className="text-xs md:text-sm text-gray-400">
+                <div className="min-w-0 flex-1">
+                  <span className="font-mono text-[11px] text-cyan-300 block mb-1">
+                    {edu.date}
+                  </span>
+                  <h3 className="font-display text-[15px] sm:text-base font-semibold text-slate-100 leading-tight">
                     {edu.school}
-                  </h4>
+                  </h3>
                 </div>
               </div>
 
-              {/* Date */}
-              <p className="text-xs text-purple-400 mt-1">{edu.date}</p>
-
-              {/* Grade */}
-              <p className="mt-3 text-gray-300 text-sm">
-                <span className="font-semibold text-white">Grade:</span>{" "}
-                {edu.grade}
+              <p className="text-sm font-medium text-emerald-300 leading-snug mb-3 md:min-h-[2.75rem]">
+                {edu.degree}
               </p>
 
-              {/* Description */}
-              <p className="mt-2 text-gray-300 text-sm leading-relaxed">
+              <p className="text-slate-400 text-sm leading-relaxed flex-grow">
                 {edu.desc}
               </p>
+
+              <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                <span className="font-mono text-xs text-slate-500 uppercase tracking-wider">
+                  Grade
+                </span>
+                <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                  {edu.grade}
+                </span>
+              </div>
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

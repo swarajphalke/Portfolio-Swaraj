@@ -1,4 +1,7 @@
 import Tilt from "react-parallax-tilt";
+import { Link } from "react-router-dom";
+import { FiArrowLeft, FiAward } from "react-icons/fi";
+import Reveal from "../components/Reveal";
 
 // Import certification images (kept here so route-level lazy loading keeps them out of the main bundle)
 import cloudCert from "../assets/certifications/cloud_computing.png";
@@ -69,47 +72,82 @@ const certifications = [
 ];
 
 const Certifications = () => (
-  <main className="flex flex-col min-h-screen text-white font-sans pt-24">
-    <section className="flex-grow py-12 px-[6vw] md:px-[10vw] lg:px-[14vw]">
-      <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold">CERTIFICATIONS</h1>
-        <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mt-2 rounded-full" />
-        <p className="text-gray-400 mt-3 text-sm md:text-base max-w-2xl mx-auto">
-          Recognized certifications that validate my skills and continuous
-          learning journey
+  <main className="flex flex-col min-h-screen text-slate-100 pt-28 sm:pt-32 pb-16">
+    <section className="flex-grow px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 max-w-7xl mx-auto w-full">
+      <div className="mb-8">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 font-mono text-xs text-slate-400 hover:text-cyan-300 transition-colors px-3 py-1.5 rounded-full bg-slate-900/60 border border-slate-800 hover:border-cyan-400/35"
+        >
+          <FiArrowLeft aria-hidden="true" />
+          <span>Back to Portfolio</span>
+        </Link>
+      </div>
+
+      <div className="text-center mb-14">
+        <span className="section-eyebrow inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 mb-4">
+          <FiAward className="text-emerald-400" aria-hidden="true" />
+          <span>Credentials</span>
+        </span>
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-slate-50 tracking-tight">
+          Certifications &amp; Learning
+        </h1>
+        <div className="mt-4 flex items-center justify-center gap-2">
+          <span className="h-[2px] w-10 rounded-full bg-gradient-to-r from-transparent to-cyan-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+          <span className="h-[2px] w-10 rounded-full bg-gradient-to-l from-transparent to-emerald-400" />
+        </div>
+        <p className="text-slate-400 mt-4 text-sm sm:text-base max-w-2xl mx-auto">
+          Recognized certifications validating my foundation across cloud,
+          frontend, design, and software engineering.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-        {certifications.map((cert) => (
-          <Tilt
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {certifications.map((cert, index) => (
+          <Reveal
             key={`${cert.title}-${cert.provider}`}
-            tiltMaxAngleX={10}
-            tiltMaxAngleY={10}
-            perspective={1200}
-            scale={1.03}
-            transitionSpeed={800}
+            delay={Math.min(index * 60, 240)}
             className="h-full"
           >
-            <div className="h-full bg-gray-900/90 border border-gray-700 rounded-2xl p-6 shadow-xl hover:shadow-purple-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col">
-              <div className="overflow-hidden rounded-xl mb-4 bg-gray-800 flex items-center justify-center p-2">
-                <img
-                  src={cert.image}
-                  alt={`${cert.title} certificate from ${cert.provider}`}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-48 object-contain transition-transform duration-300 hover:scale-105 rounded-md"
+            <Tilt
+              tiltMaxAngleX={8}
+              tiltMaxAngleY={8}
+              perspective={1100}
+              scale={1.02}
+              transitionSpeed={800}
+              className="h-full"
+            >
+              <div className="relative h-full glass-card glass-card-hover rounded-2xl p-5 flex flex-col overflow-hidden group">
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-cyan-400/70 to-emerald-400/70 opacity-75"
                 />
+                <div className="overflow-hidden rounded-xl mb-4 bg-slate-950/70 border border-slate-800/80 flex items-center justify-center p-2">
+                  <img
+                    src={cert.image}
+                    alt={`${cert.title} certificate from ${cert.provider}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-48 object-contain transition-transform duration-500 group-hover:scale-105 rounded-lg"
+                  />
+                </div>
+                <div className="mt-auto">
+                  <h2 className="font-display text-lg font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors mb-1">
+                    {cert.title}
+                  </h2>
+                  <div className="flex items-center justify-between mt-2">
+                    <span className="text-sm text-emerald-300 font-medium">
+                      {cert.provider}
+                    </span>
+                    <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700/70 text-slate-400">
+                      {cert.year}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <div className="mt-auto">
-                <h2 className="text-lg font-semibold text-purple-400 mb-1">
-                  {cert.title}
-                </h2>
-                <p className="text-gray-300 text-sm">{cert.provider}</p>
-                <p className="text-gray-400 text-xs mt-1">{cert.year}</p>
-              </div>
-            </div>
-          </Tilt>
+            </Tilt>
+          </Reveal>
         ))}
       </div>
     </section>

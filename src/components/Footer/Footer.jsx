@@ -17,7 +17,6 @@ const footerLinks = [
 const Footer = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const currentYear = new Date().getFullYear();
 
   const handleClick = (id) => {
     if (id === "certifications") {
@@ -35,27 +34,33 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 text-white py-8 px-[12vw] md:px-[7vw] lg:px-[20vw] border-t border-white/5">
-      <div className="container mx-auto text-center">
-        <h2 className="text-xl font-semibold text-purple-500">Swaraj Phalke</h2>
+    <footer className="relative z-10 mt-12 border-t border-slate-800/80 bg-slate-950/40 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 flex flex-col items-center text-center">
+        <p className="font-mono text-lg font-semibold">
+          <span className="text-cyan-400">&lt;</span>
+          <span className="text-slate-100">Swaraj</span>
+          <span className="text-emerald-400">/</span>
+          <span className="text-slate-300">Phalke</span>
+          <span className="text-cyan-400">&gt;</span>
+        </p>
 
         <nav
           aria-label="Footer navigation"
-          className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 mt-4"
+          className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-5"
         >
           {footerLinks.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleClick(item.id)}
-              className="hover:text-purple-500 transition-colors text-sm sm:text-base my-1"
+              className="text-slate-400 hover:text-cyan-300 transition-colors text-sm font-medium"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        <div className="flex flex-wrap justify-center space-x-5 mt-6">
+        <div className="flex justify-center gap-3 mt-6">
           {socialLinks.map((item) => {
             const Icon = iconMap[item.name];
             return (
@@ -65,16 +70,16 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit Swaraj Phalke on ${item.name}`}
-                className="text-xl hover:text-purple-500 transition-transform transform hover:scale-110"
+                className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 hover:-translate-y-0.5 transition-all"
               >
-                <Icon />
+                <Icon size={17} />
               </a>
             );
           })}
         </div>
 
-        <p className="text-sm text-gray-400 mt-6">
-          © {currentYear} Swaraj Phalke. All rights reserved.
+        <p className="font-mono text-xs text-slate-500 mt-7">
+          &copy; 2027 Swaraj Phalke. All rights reserved.
         </p>
       </div>
     </footer>

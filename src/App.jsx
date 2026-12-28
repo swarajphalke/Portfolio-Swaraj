@@ -17,7 +17,8 @@ import Education from "./components/Education/Education";
 import Github from "./components/Github/Github";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
-import BlurBlob from "./components/BlurBlob";
+import AmbientBackground from "./components/AmbientBackground";
+import ScrollProgress from "./components/ScrollProgress";
 
 const Certifications = lazy(() => import("./pages/Certifications"));
 
@@ -37,7 +38,6 @@ const ScrollManager = () => {
         }
       };
 
-      // Defer slightly so the Home sections have mounted before scrolling
       const frame = requestAnimationFrame(scrollToSection);
       navigate(location.pathname, { replace: true, state: null });
       return () => cancelAnimationFrame(frame);
@@ -52,7 +52,7 @@ const ScrollManager = () => {
 const PageLoader = () => (
   <div className="min-h-[60vh] flex items-center justify-center pt-24">
     <div
-      className="w-10 h-10 rounded-full border-4 border-purple-500/30 border-t-purple-500 animate-spin"
+      className="w-10 h-10 rounded-full border-4 border-cyan-500/25 border-t-cyan-400 animate-spin"
       role="status"
       aria-label="Loading page"
     />
@@ -60,15 +60,20 @@ const PageLoader = () => (
 );
 
 const NotFound = () => (
-  <main className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-24 relative z-10">
-    <h1 className="text-6xl font-bold text-[#8245ec]">404</h1>
-    <p className="text-xl text-white mt-4">Page not found</p>
-    <p className="text-gray-400 mt-2 max-w-md">
+  <main className="min-h-[75vh] flex flex-col items-center justify-center text-center px-6 pt-28 relative z-10">
+    <span className="section-eyebrow px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 mb-4">
+      Error // 404
+    </span>
+    <h1 className="font-display text-7xl sm:text-8xl font-bold text-gradient">
+      404
+    </h1>
+    <p className="text-xl text-slate-100 mt-4 font-display">Page not found</p>
+    <p className="text-slate-400 mt-2 max-w-md">
       The page you are looking for does not exist or may have been moved.
     </p>
     <Link
       to="/"
-      className="mt-6 inline-block text-white py-3 px-8 rounded-full font-semibold bg-gradient-to-r from-[#8245ec] to-purple-500 hover:opacity-90 transition"
+      className="mt-8 inline-flex items-center gap-2 text-slate-950 py-3 px-8 rounded-full font-semibold bg-gradient-to-r from-cyan-400 to-emerald-400 hover:shadow-[0_0_28px_rgba(34,211,238,0.45)] transition-all duration-300"
     >
       Back to Home
     </Link>
@@ -90,13 +95,9 @@ const Home = () => (
 
 const App = () => {
   return (
-    <div className="bg-[#050414] min-h-screen relative overflow-x-clip">
-      <BlurBlob
-        position={{ top: "35%", left: "20%" }}
-        size={{ width: "30%", height: "40%" }}
-      />
-
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+    <div className="bg-obsidian min-h-screen relative overflow-x-clip text-slate-100">
+      <ScrollProgress />
+      <AmbientBackground />
 
       <Router>
         <ScrollManager />

@@ -1,73 +1,92 @@
-import { SkillsInfo } from "../../constants";
 import Tilt from "react-parallax-tilt";
+import { SkillsInfo } from "../../constants";
+import SectionHeading from "../SectionHeading";
+import Reveal from "../Reveal";
+
+const accentBorders = [
+  "from-cyan-400 to-sky-500",
+  "from-emerald-400 to-cyan-400",
+  "from-sky-400 to-teal-400",
+  "from-teal-400 to-emerald-400",
+];
 
 const Skills = () => (
   <section
     id="skills"
-    className="py-16 px-[6vw] md:px-[10vw] lg:px-[14vw] font-sans bg-skills-gradient clip-path-custom"
+    className="relative py-20 sm:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-28 max-w-7xl mx-auto"
   >
-    {/* Section Title */}
-    <div className="text-center mb-12">
-      <h2 className="text-3xl md:text-4xl font-bold text-white">SKILLS</h2>
-      <div className="w-20 h-1 bg-purple-500 mx-auto mt-2 rounded-full" />
-      <p className="text-gray-400 mt-3 text-sm md:text-base max-w-2xl mx-auto">
-        A collection of my technical skills and expertise honed through various
-        projects and experiences
-      </p>
-    </div>
+    <SectionHeading
+      index="01"
+      eyebrow="Tech Stack"
+      title="Skills & Technologies"
+      subtitle="A focused engineering toolkit built through enterprise .NET development, full-stack projects, and continuous learning."
+    />
 
-    {/* Skill Categories */}
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch">
-      {SkillsInfo.map((category) => (
-        <Tilt
-          key={category.title}
-          tiltMaxAngleX={10}
-          tiltMaxAngleY={10}
-          perspective={1000}
-          scale={1.02}
-          transitionSpeed={800}
-          gyroscope={true}
-          className="h-full"
-        >
-          <div className="bg-gray-900 border border-gray-700 rounded-xl shadow-lg p-6 hover:shadow-purple-500/40 transition-all duration-300 h-full flex flex-col">
-            {/* Category Title */}
-            <h3 className="text-lg md:text-xl font-semibold text-gray-300 text-center mb-4">
-              {category.title}
-            </h3>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+      {SkillsInfo.map((category, idx) => (
+        <Reveal key={category.title} delay={idx * 90} className="h-full">
+          <Tilt
+            tiltMaxAngleX={6}
+            tiltMaxAngleY={6}
+            perspective={1100}
+            scale={1.01}
+            transitionSpeed={800}
+            gyroscope={true}
+            className="h-full"
+          >
+            <div className="relative glass-card glass-card-hover rounded-2xl p-6 sm:p-7 h-full flex flex-col overflow-hidden">
+              {/* Top gradient hairline accent */}
+              <div
+                aria-hidden="true"
+                className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${
+                  accentBorders[idx % accentBorders.length]
+                } opacity-80`}
+              />
 
-            {/* Skills Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {category.skills.map((skill) => {
-                const Icon = skill.icon;
-                return (
-                  <div
-                    key={skill.name}
-                    className="flex items-center justify-start gap-2 border border-gray-700 rounded-lg px-3 py-2 hover:border-purple-500 transition-colors"
-                  >
-                    {skill.logo ? (
-                      <img
-                        src={skill.logo}
-                        alt={`${skill.name} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-6 h-6 md:w-7 md:h-7 object-contain flex-shrink-0"
-                      />
-                    ) : (
-                      <Icon
-                        aria-hidden="true"
-                        className="w-6 h-6 md:w-7 md:h-7 flex-shrink-0"
-                        style={{ color: skill.color }}
-                      />
-                    )}
-                    <span className="text-xs md:text-sm text-gray-300">
-                      {skill.name}
-                    </span>
-                  </div>
-                );
-              })}
+              {/* Category Header */}
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-slate-100">
+                  {category.title}
+                </h3>
+                <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-slate-800/80 text-cyan-300 border border-slate-700/80">
+                  {category.skills.length} skills
+                </span>
+              </div>
+
+              {/* Skills Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                {category.skills.map((skill) => {
+                  const Icon = skill.icon;
+                  return (
+                    <div
+                      key={skill.name}
+                      className="flex items-center gap-2.5 rounded-xl bg-slate-900/70 border border-slate-800 px-3 py-2.5 hover:border-cyan-400/50 hover:bg-cyan-400/5 hover:-translate-y-0.5 transition-all duration-200"
+                    >
+                      {skill.logo ? (
+                        <img
+                          src={skill.logo}
+                          alt={`${skill.name} logo`}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-6 h-6 object-contain flex-shrink-0"
+                        />
+                      ) : (
+                        <Icon
+                          aria-hidden="true"
+                          className="w-6 h-6 flex-shrink-0"
+                          style={{ color: skill.color }}
+                        />
+                      )}
+                      <span className="text-xs sm:text-[13px] font-medium text-slate-200 truncate">
+                        {skill.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        </Tilt>
+          </Tilt>
+        </Reveal>
       ))}
     </div>
   </section>

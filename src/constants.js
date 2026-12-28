@@ -170,7 +170,7 @@ export const experiences = [
     img: yamoons,
     role: ".Net Developer Intern",
     company: "Yamoons Software",
-    date: "July 2025 - January 2026",
+    date: "July 2025 - July 2026",
     desc: "Built and deployed .NET billing software using HTML and CSS, boosting billing efficiency by 35% and cutting manual errors by 40%. Successfully installed and supported the solution for Ethicus Pose, Minnis Foods, and 5+ other business clients.",
     skills: [
       ".NET",
@@ -267,10 +267,10 @@ export const education = [
   {
     id: 0,
     img: agceLogo,
-    school: "AGCE, Satara",
+    school: "Arvind Gavali College of Engineering, Satara",
     date: "Sept 2021 - Aug 2025",
     grade: "7.00 CGPA",
-    desc: "I completed my B.Tech in Computer Science and Engineering from Arvind Gavali College of Engineering, Satara (AGCE), where I gained a strong foundation in programming and core computer science subjects such as Data Structures, Algorithms, Operating Systems, Computer Networks, and DBMS. I actively participated in various workshops and technical events, which enhanced my skills and knowledge. My experience at AGCE has been instrumental in shaping my technical abilities and professional growth.",
+    desc: "Completed B.Tech in Computer Science and Engineering with a focus on DSA, OOP, DBMS, OS, and Computer Networks, while building projects and joining technical workshops.",
     degree: "B.Tech - Computer Science and Engineering",
   },
   {
@@ -279,7 +279,7 @@ export const education = [
     school: "Kisanveer Mahavidyalaya, Wai",
     date: "July 2020 - Aug 2021",
     grade: "79.00%",
-    desc: "I completed my class 12 education from Kisanveer Mahavidyalaya, Wai, under the HSC board, where I studied Physics, Chemistry, Mathematics and Electronics (PCM) with Computer Science.",
+    desc: "Completed Class 12 (HSC) in Physics, Chemistry, Mathematics, and Electronics with Computer Science, building a strong base in logical thinking and programming basics.",
     degree: "HSC(XII) - PCM with Computer Science",
   },
   {
@@ -288,7 +288,7 @@ export const education = [
     school: "St. Thomas Highschool, Wai",
     date: "Apr 2018 - March 2019",
     grade: "59.00%",
-    desc: "I completed my class 10 education from St. Thomas Highschool, Wai, under the SSC board, where I studied Science with Computer.",
+    desc: "Completed Class 10 (SSC) in Science with Computer Application, developing early interest in computers, problem solving, and foundational mathematics and science.",
     degree: "SSC(X), Science with Computer Application",
   },
 ];

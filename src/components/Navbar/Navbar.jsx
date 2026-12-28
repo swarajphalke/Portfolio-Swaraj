@@ -24,7 +24,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -91,128 +91,72 @@ const Navbar = () => {
   };
 
   return (
-    <nav
-      aria-label="Primary navigation"
-      className={`fixed top-0 w-full z-50 transition-all duration-300 px-6 sm:px-12 md:px-16 lg:px-20 xl:px-32 ${
-        isScrolled
-          ? "bg-[rgba(5,4,20,0.85)] backdrop-blur-md shadow-md border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="text-white py-4 sm:py-5 flex justify-between items-center">
-        {/* Logo */}
-        <button
-          type="button"
-          className="text-lg sm:text-xl font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded"
-          onClick={() => handleMenuItemClick("about")}
-          aria-label="Go to top of homepage"
-        >
-          <span className="text-[#8245ec]">&lt;</span>
-          <span className="text-white">Swaraj</span>
-          <span className="text-[#8245ec]">/</span>
-          <span className="text-white">Phalke</span>
-          <span className="text-[#8245ec]">&gt;</span>
-        </button>
+    <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-8 pt-3 sm:pt-4 pointer-events-none">
+      <nav
+        aria-label="Primary navigation"
+        className={`pointer-events-auto mx-auto max-w-6xl rounded-2xl transition-all duration-300 px-4 sm:px-6 ${
+          isScrolled
+            ? "glass-card border-cyan-400/20 shadow-[0_16px_40px_-16px_rgba(0,0,0,0.85)] py-3"
+            : "bg-slate-950/30 border border-transparent py-3.5"
+        }`}
+      >
+        <div className="flex justify-between items-center">
+          {/* Brand Logo */}
+          <button
+            type="button"
+            className="font-mono text-base sm:text-lg font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg px-1 flex items-center gap-1 group"
+            onClick={() => handleMenuItemClick("about")}
+            aria-label="Go to top of homepage"
+          >
+            <span className="text-cyan-400 group-hover:-translate-x-0.5 transition-transform">
+              &lt;
+            </span>
+            <span className="text-slate-100">Swaraj</span>
+            <span className="text-emerald-400">/</span>
+            <span className="text-slate-300">Phalke</span>
+            <span className="text-cyan-400 group-hover:translate-x-0.5 transition-transform">
+              &gt;
+            </span>
+          </button>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-6 lg:space-x-8 text-gray-300 text-sm sm:text-base">
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                onClick={() => handleMenuItemClick(item.id)}
-                className={`transition-colors hover:text-[#8245ec] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded ${
-                  activeSection === item.id && !isCertificationsPage
-                    ? "text-[#8245ec] font-medium"
-                    : ""
-                }`}
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-
-          <li>
-            <Link
-              to="/certifications"
-              className={`transition-colors hover:text-[#8245ec] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded ${
-                isCertificationsPage ? "text-[#8245ec] font-medium" : ""
-              }`}
-            >
-              Certifications
-            </Link>
-          </li>
-        </ul>
-
-        {/* Desktop Icons */}
-        <div className="hidden md:flex space-x-3 sm:space-x-4">
-          {headerSocials.map((social) => {
-            const Icon = socialIconMap[social.name];
-            return (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit Swaraj Phalke on ${social.name}`}
-                className="text-gray-300 hover:text-[#8245ec] transition-colors"
-              >
-                <Icon size={24} />
-              </a>
-            );
-          })}
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          className="md:hidden text-3xl text-[#8245ec] p-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-        >
-          {isOpen ? <FiX /> : <FiMenu />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div
-          id="mobile-menu"
-          className="absolute top-full left-1/2 -translate-x-1/2 w-11/12 sm:w-4/5 bg-[rgba(5,4,20,0.95)] backdrop-blur-lg z-50 rounded-lg shadow-xl border border-white/10 md:hidden animate-modal-in py-4"
-        >
-          <ul className="flex flex-col items-center space-y-4 text-gray-300 text-base sm:text-lg">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => handleMenuItemClick(item.id)}
-                  className={`transition-colors hover:text-white ${
-                    activeSection === item.id && !isCertificationsPage
-                      ? "text-[#8245ec] font-medium"
-                      : ""
-                  }`}
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+          {/* Desktop Pill Menu */}
+          <ul className="hidden md:flex items-center gap-1 rounded-full bg-slate-900/60 border border-slate-700/50 p-1">
+            {navItems.map((item) => {
+              const isActive =
+                activeSection === item.id && !isCertificationsPage;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleMenuItemClick(item.id)}
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                      isActive
+                        ? "bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 text-cyan-300 border border-cyan-400/35 shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                        : "text-slate-300 hover:text-white border border-transparent"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
 
             <li>
               <Link
                 to="/certifications"
-                className={`transition-colors hover:text-white ${
-                  isCertificationsPage ? "text-[#8245ec] font-medium" : ""
+                className={`block px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  isCertificationsPage
+                    ? "bg-gradient-to-r from-cyan-400/20 to-emerald-400/20 text-cyan-300 border border-cyan-400/35 shadow-[0_0_16px_rgba(34,211,238,0.18)]"
+                    : "text-slate-300 hover:text-white border border-transparent"
                 }`}
-                onClick={() => setIsOpen(false)}
               >
                 Certifications
               </Link>
             </li>
           </ul>
 
-          <div className="flex justify-center space-x-5 mt-5 pt-4 border-t border-white/10">
+          {/* Desktop Socials */}
+          <div className="hidden md:flex items-center gap-2">
             {headerSocials.map((social) => {
               const Icon = socialIconMap[social.name];
               return (
@@ -222,16 +166,90 @@ const Navbar = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit Swaraj Phalke on ${social.name}`}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="p-2 rounded-xl text-slate-300 hover:text-cyan-300 hover:bg-cyan-400/10 border border-transparent hover:border-cyan-400/25 transition-all"
                 >
-                  <Icon size={24} />
+                  <Icon size={18} />
                 </a>
               );
             })}
           </div>
+
+          {/* Mobile Toggle */}
+          <button
+            type="button"
+            className="md:hidden text-2xl text-cyan-400 p-1.5 rounded-xl bg-cyan-400/10 border border-cyan-400/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <FiX /> : <FiMenu />}
+          </button>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div
+            id="mobile-menu"
+            className="mt-3 pt-4 pb-2 border-t border-slate-700/60 md:hidden animate-modal-in"
+          >
+            <ul className="flex flex-col items-stretch gap-1.5 text-slate-300 text-base">
+              {navItems.map((item) => {
+                const isActive =
+                  activeSection === item.id && !isCertificationsPage;
+                return (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleMenuItemClick(item.id)}
+                      className={`w-full text-left px-4 py-2.5 rounded-xl transition-all ${
+                        isActive
+                          ? "bg-gradient-to-r from-cyan-400/20 to-emerald-400/15 text-cyan-300 border border-cyan-400/30 font-medium"
+                          : "hover:bg-slate-800/70 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                );
+              })}
+
+              <li>
+                <Link
+                  to="/certifications"
+                  className={`block w-full px-4 py-2.5 rounded-xl transition-all ${
+                    isCertificationsPage
+                      ? "bg-gradient-to-r from-cyan-400/20 to-emerald-400/15 text-cyan-300 border border-cyan-400/30 font-medium"
+                      : "hover:bg-slate-800/70 hover:text-white"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  Certifications
+                </Link>
+              </li>
+            </ul>
+
+            <div className="flex justify-center gap-4 mt-4 pt-3 border-t border-slate-800">
+              {headerSocials.map((social) => {
+                const Icon = socialIconMap[social.name];
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit Swaraj Phalke on ${social.name}`}
+                    className="p-2.5 rounded-xl text-slate-300 hover:text-cyan-300 bg-slate-900/70 border border-slate-700/60 transition-colors"
+                  >
+                    <Icon size={20} />
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   );
 };
 
