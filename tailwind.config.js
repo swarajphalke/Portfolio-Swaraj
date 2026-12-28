@@ -1,5 +1,6 @@
 // tailwind.config.js
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -12,12 +13,12 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        obsidian: '#060A12',
-        surface: '#0C1322',
+        obsidian: '#080B14',
+        surface: '#0E1424',
         accent: {
-          cyan: '#22D3EE',
-          teal: '#14B8A6',
-          emerald: '#34D399',
+          blue: '#3B82F6',
+          indigo: '#6366F1',
+          sky: '#38BDF8',
         },
       },
       keyframes: {

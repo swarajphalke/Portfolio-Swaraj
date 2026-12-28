@@ -35,7 +35,7 @@ const ScrollProgress = () => {
       className="fixed top-0 left-0 right-0 h-[2.5px] z-[60] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full origin-left bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400 shadow-[0_0_12px_rgba(34,211,238,0.8)]"
+        className="h-full origin-left bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400 shadow-[0_0_12px_rgba(59,130,246,0.75)]"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

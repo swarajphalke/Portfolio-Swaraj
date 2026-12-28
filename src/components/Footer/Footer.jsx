@@ -34,14 +34,14 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative z-10 mt-12 border-t border-slate-800/80 bg-slate-950/40 backdrop-blur-md">
+    <footer className="relative z-10 mt-12 border-t border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-950/40 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10 flex flex-col items-center text-center">
         <p className="font-mono text-lg font-semibold">
-          <span className="text-cyan-400">&lt;</span>
-          <span className="text-slate-100">Swaraj</span>
-          <span className="text-emerald-400">/</span>
-          <span className="text-slate-300">Phalke</span>
-          <span className="text-cyan-400">&gt;</span>
+          <span className="text-blue-600 dark:text-blue-400">&lt;</span>
+          <span className="text-slate-900 dark:text-slate-100">Swaraj</span>
+          <span className="text-indigo-500 dark:text-indigo-400">/</span>
+          <span className="text-slate-600 dark:text-slate-300">Phalke</span>
+          <span className="text-blue-600 dark:text-blue-400">&gt;</span>
         </p>
 
         <nav
@@ -53,7 +53,7 @@ const Footer = () => {
               key={item.id}
               type="button"
               onClick={() => handleClick(item.id)}
-              className="text-slate-400 hover:text-cyan-300 transition-colors text-sm font-medium"
+              className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-sm font-medium"
             >
               {item.label}
             </button>
@@ -70,7 +70,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit Swaraj Phalke on ${item.name}`}
-                className="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-400/40 hover:-translate-y-0.5 transition-all"
+                className="p-2.5 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:border-blue-500/40 hover:-translate-y-0.5 transition-all"
               >
                 <Icon size={17} />
               </a>

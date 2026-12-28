@@ -10,7 +10,6 @@ const Work = () => {
   const handleOpenModal = (project) => setSelectedProject(project);
   const handleCloseModal = () => setSelectedProject(null);
 
-  // Close on Escape and lock background scroll while modal is open
   useEffect(() => {
     if (!selectedProject) return;
 
@@ -43,14 +42,18 @@ const Work = () => {
       {/* Projects Grid */}
       <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, index) => (
-          <Reveal key={project.id} delay={Math.min(index * 70, 280)} className="h-full">
+          <Reveal
+            key={project.id}
+            delay={Math.min(index * 70, 280)}
+            className="h-full"
+          >
             <button
               type="button"
               onClick={() => handleOpenModal(project)}
-              className="group h-full w-full text-left flex flex-col glass-card glass-card-hover rounded-2xl overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="group h-full w-full text-left flex flex-col glass-card glass-card-hover rounded-2xl overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               {/* Thumbnail */}
-              <div className="relative overflow-hidden bg-slate-900">
+              <div className="relative overflow-hidden bg-slate-100 dark:bg-slate-900">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -60,26 +63,26 @@ const Work = () => {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent opacity-60 group-hover:opacity-85 transition-opacity"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent opacity-40 dark:opacity-65 group-hover:opacity-80 transition-opacity"
                 />
-                <span className="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-950/75 text-cyan-300 border border-cyan-400/25 backdrop-blur-md inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                <span className="absolute top-3 right-3 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-950/80 text-blue-600 dark:text-blue-300 border border-blue-500/25 backdrop-blur-md inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                   Details <FiArrowUpRight aria-hidden="true" />
                 </span>
               </div>
 
               {/* Content */}
               <div className="p-5 flex flex-col flex-grow w-full">
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors mb-2">
+                <h3 className="font-display text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors mb-2">
                   {project.title}
                 </h3>
-                <p className="text-slate-400 text-sm line-clamp-3 leading-relaxed mb-4">
+                <p className="text-slate-600 dark:text-slate-400 text-sm line-clamp-3 leading-relaxed mb-4">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-slate-800/80">
+                <div className="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
                   {project.tags.slice(0, 5).map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono bg-slate-900/90 border border-slate-700/70 text-[11px] text-emerald-300 rounded-md px-2 py-0.5"
+                      className="font-mono bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/70 text-[11px] text-indigo-700 dark:text-indigo-300 rounded-md px-2 py-0.5"
                     >
                       {tag}
                     </span>
@@ -103,16 +106,16 @@ const Work = () => {
           aria-modal="true"
           aria-labelledby="project-modal-title"
           onClick={handleCloseModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 dark:bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative glass-card border-cyan-400/25 rounded-2xl w-full max-w-2xl mx-auto my-8 overflow-hidden animate-modal-in"
+            className="relative glass-card border-blue-500/25 rounded-2xl w-full max-w-2xl mx-auto my-8 overflow-hidden animate-modal-in bg-white dark:bg-[#0e1424]"
           >
             {/* Top gradient bar */}
             <div
               aria-hidden="true"
-              className="h-[2px] w-full bg-gradient-to-r from-cyan-400 via-teal-400 to-emerald-400"
+              className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"
             />
 
             {/* Close Button */}
@@ -120,17 +123,17 @@ const Work = () => {
               type="button"
               onClick={handleCloseModal}
               aria-label="Close project details"
-              className="absolute top-4 right-4 z-10 text-slate-200 hover:text-cyan-300 transition bg-slate-950/70 hover:bg-slate-900 border border-slate-700 rounded-full w-9 h-9 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="absolute top-4 right-4 z-10 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 transition bg-white/90 dark:bg-slate-950/75 border border-slate-300 dark:border-slate-700 rounded-full w-9 h-9 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               <FiX size={18} />
             </button>
 
             {/* Image */}
-            <div className="w-full bg-slate-950/60 flex justify-center p-5 sm:p-6">
+            <div className="w-full bg-slate-100 dark:bg-slate-950/60 flex justify-center p-5 sm:p-6">
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
-                className="max-h-[280px] w-full object-contain rounded-xl shadow-2xl"
+                className="max-h-[280px] w-full object-contain rounded-xl shadow-lg"
               />
             </div>
 
@@ -138,11 +141,11 @@ const Work = () => {
             <div className="p-6 sm:p-7">
               <h3
                 id="project-modal-title"
-                className="font-display text-2xl font-bold text-slate-50 mb-3"
+                className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50 mb-3"
               >
                 {selectedProject.title}
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base mb-5 leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-5 leading-relaxed">
                 {selectedProject.description}
               </p>
 
@@ -151,7 +154,7 @@ const Work = () => {
                 {selectedProject.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-mono bg-cyan-500/10 border border-cyan-400/20 text-xs text-cyan-200 rounded-md px-2.5 py-1"
+                    className="font-mono bg-blue-500/10 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-200 rounded-md px-2.5 py-1"
                   >
                     {tag}
                   </span>
@@ -164,7 +167,7 @@ const Work = () => {
                   href={selectedProject.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/40 text-slate-100 px-4 py-3 rounded-xl text-sm font-semibold transition"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-500/40 text-slate-900 dark:text-slate-100 px-4 py-3 rounded-xl text-sm font-semibold transition"
                 >
                   <FiGithub size={16} aria-hidden="true" />
                   <span>View Source</span>
@@ -173,7 +176,7 @@ const Work = () => {
                   href={selectedProject.webapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:shadow-[0_0_24px_rgba(34,211,238,0.4)] text-slate-950 px-4 py-3 rounded-xl text-sm font-semibold transition"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.5)] text-white px-4 py-3 rounded-xl text-sm font-semibold transition"
                 >
                   <FiExternalLink size={16} aria-hidden="true" />
                   <span>Live Demo</span>

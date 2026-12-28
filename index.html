@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,7 +7,7 @@
       name="description"
       content="Portfolio of Swaraj Phalke — .NET Developer specializing in C#, ASP.NET Core, SignalR, SQL Server, and modern web applications."
     />
-    <meta name="theme-color" content="#060A12" />
+    <meta name="theme-color" content="#080B14" />
     <meta property="og:title" content="Swaraj Phalke | .NET Developer" />
     <meta
       property="og:description"
@@ -28,6 +28,19 @@
       rel="stylesheet"
     />
     <title>Swaraj Phalke | .NET Developer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var isLight = saved === "light";
+          if (isLight) {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

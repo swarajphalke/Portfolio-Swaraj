@@ -2,10 +2,12 @@ import { Component } from "react";
 import GitHubCalendar from "react-github-calendar";
 import SectionHeading from "../SectionHeading";
 import Reveal from "../Reveal";
+import { useTheme } from "../../context/ThemeContext";
 
 const GITHUB_USERNAME = "swarajphalke";
 const CALENDAR_THEME = {
-  dark: ["#0f172a", "#0e4f5e", "#0e7490", "#06b6d4", "#34d399"],
+  light: ["#e8edf5", "#bfdbfe", "#60a5fa", "#2563eb", "#4338ca"],
+  dark: ["#111827", "#1e3a8a", "#2563eb", "#60a5fa", "#818cf8"],
 };
 
 class CalendarErrorBoundary extends Component {
@@ -21,13 +23,13 @@ class CalendarErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="py-8 text-center text-slate-400 text-sm">
+        <div className="py-8 text-center text-slate-600 dark:text-slate-400 text-sm">
           Unable to load GitHub contributions right now.{" "}
           <a
             href={`https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-cyan-400 underline hover:text-cyan-300"
+            className="text-blue-600 dark:text-blue-400 underline hover:text-blue-500"
           >
             View profile on GitHub
           </a>
@@ -39,6 +41,8 @@ class CalendarErrorBoundary extends Component {
 }
 
 const Github = () => {
+  const { theme } = useTheme();
+
   return (
     <section
       id="github"
@@ -52,14 +56,15 @@ const Github = () => {
       />
 
       <Reveal>
-        <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-cyan-400/40 via-slate-700/40 to-emerald-400/40 shadow-[0_24px_60px_-20px_rgba(6,182,212,0.25)]">
-          <div className="rounded-2xl bg-[#090f1d]/95 backdrop-blur-xl text-slate-200 p-5 sm:p-8 overflow-x-auto flex justify-center">
+        <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-blue-500/40 via-slate-300/60 dark:via-slate-700/40 to-indigo-500/40 shadow-[0_20px_50px_-24px_rgba(37,99,235,0.28)]">
+          <div className="rounded-2xl bg-white/95 dark:bg-[#0b101e]/95 backdrop-blur-xl text-slate-700 dark:text-slate-200 p-5 sm:p-8 overflow-x-auto flex justify-center transition-colors duration-250">
             <CalendarErrorBoundary>
               <GitHubCalendar
                 username={GITHUB_USERNAME}
                 blockSize={13}
                 blockMargin={5}
                 fontSize={13}
+                colorScheme={theme}
                 theme={CALENDAR_THEME}
                 showWeekdayLabels
               />
