@@ -15,7 +15,7 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
           observer.unobserve(node);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -20px 0px" }
     );
 
     observer.observe(node);

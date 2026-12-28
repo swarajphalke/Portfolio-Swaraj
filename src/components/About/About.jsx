@@ -201,10 +201,10 @@ const About = () => {
             {/* Floating Graphic Chip: ASP.NET Core */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex items-center gap-2 absolute -left-8 top-10 glass-card rounded-xl px-3 py-2 border-cyan-400/30 animate-float shadow-lg"
+              className="flex items-center gap-1.5 sm:gap-2 absolute -left-5 sm:-left-8 top-5 sm:top-10 glass-card rounded-xl px-2.5 sm:px-3 py-1 sm:py-2 border-cyan-400/30 animate-float shadow-lg"
             >
-              <SiDotnet className="text-cyan-400 text-lg" />
-              <span className="font-mono text-xs text-slate-200">
+              <SiDotnet className="text-cyan-400 text-sm sm:text-lg" />
+              <span className="font-mono text-[10px] sm:text-xs text-slate-200 whitespace-nowrap">
                 ASP.NET Core
               </span>
             </div>
@@ -212,10 +212,10 @@ const About = () => {
             {/* Floating Graphic Chip: Microservices */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex items-center gap-2 absolute -right-7 bottom-12 glass-card rounded-xl px-3 py-2 border-emerald-400/30 animate-float-delayed shadow-lg"
+              className="flex items-center gap-1.5 sm:gap-2 absolute -right-5 sm:-right-7 bottom-11 sm:bottom-12 glass-card rounded-xl px-2.5 sm:px-3 py-1 sm:py-2 border-emerald-400/30 animate-float-delayed shadow-lg"
             >
-              <FiLayers className="text-emerald-400 text-base" />
-              <span className="font-mono text-xs text-slate-200">
+              <FiLayers className="text-emerald-400 text-xs sm:text-base" />
+              <span className="font-mono text-[10px] sm:text-xs text-slate-200 whitespace-nowrap">
                 Microservices
               </span>
             </div>
@@ -223,10 +223,10 @@ const About = () => {
             {/* Floating Graphic Chip: Clean Code */}
             <div
               aria-hidden="true"
-              className="hidden sm:flex items-center gap-2 absolute left-6 -bottom-5 glass-card rounded-xl px-3 py-1.5 border-sky-400/30 animate-float shadow-lg"
+              className="flex items-center gap-1.5 sm:gap-2 absolute left-4 sm:left-6 -bottom-4 sm:-bottom-5 glass-card rounded-xl px-2.5 sm:px-3 py-1 sm:py-1.5 border-sky-400/30 animate-float shadow-lg"
             >
-              <FiCode className="text-sky-400 text-sm" />
-              <span className="font-mono text-[11px] text-slate-300">
+              <FiCode className="text-sky-400 text-xs sm:text-sm" />
+              <span className="font-mono text-[10px] sm:text-[11px] text-slate-300 whitespace-nowrap">
                 C# &middot; SQL &middot; React
               </span>
             </div>
