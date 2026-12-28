@@ -177,54 +177,54 @@ const CUTE_WORDS = [
 const MOOD_THEMES = {
   dark: {
     idle: {
-      bg: "radial-gradient(circle at 34% 26%, #4f46e5 0%, #2a1f8f 34%, #15104d 68%, #090721 100%)",
+      bg: "radial-gradient(circle at 34% 26%, #93c5fd 0%, #6366f1 42%, #4338ca 80%, #3730a3 100%)",
       bounce:
-        "radial-gradient(ellipse 80% 38% at 50% 96%, rgba(167, 139, 250, 0.62) 0%, rgba(79, 70, 229, 0.28) 45%, transparent 72%)",
-      halo: "radial-gradient(circle, rgba(79, 70, 229, 0.58) 0%, rgba(49, 46, 129, 0.3) 55%, transparent 75%)",
+        "radial-gradient(ellipse 82% 40% at 50% 95%, rgba(224, 231, 255, 0.85) 0%, rgba(129, 140, 248, 0.42) 48%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(129, 140, 248, 0.65) 0%, rgba(99, 102, 241, 0.28) 55%, transparent 75%)",
       shadow:
-        "inset 0 -9px 18px rgba(139, 92, 246, 0.62), inset 0 2px 9px rgba(196, 181, 253, 0.22), inset 0 0 0 1px rgba(129, 140, 248, 0.38)",
+        "inset 0 -9px 18px rgba(224, 231, 255, 0.72), inset 0 3px 10px rgba(255, 255, 255, 0.36), inset 0 0 0 1px rgba(199, 210, 254, 0.55)",
     },
     cute: {
-      bg: "radial-gradient(circle at 34% 26%, #818cf8 0%, #6366f1 34%, #3730a3 68%, #1e1b4b 100%)",
+      bg: "radial-gradient(circle at 34% 26%, #c4b5fd 0%, #818cf8 42%, #ec4899 95%)",
       bounce:
-        "radial-gradient(ellipse 80% 42% at 50% 96%, rgba(244, 114, 182, 0.65) 0%, rgba(167, 139, 250, 0.38) 48%, transparent 74%)",
-      halo: "radial-gradient(circle, rgba(167, 139, 250, 0.72) 0%, rgba(244, 114, 182, 0.32) 55%, transparent 75%)",
+        "radial-gradient(ellipse 82% 42% at 50% 95%, rgba(252, 231, 243, 0.88) 0%, rgba(244, 114, 182, 0.42) 48%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(244, 114, 182, 0.62) 0%, rgba(167, 139, 250, 0.3) 55%, transparent 75%)",
       shadow:
-        "inset 0 -9px 18px rgba(244, 114, 182, 0.55), inset 0 2px 9px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(233, 213, 255, 0.55)",
+        "inset 0 -9px 18px rgba(252, 231, 243, 0.72), inset 0 3px 10px rgba(255, 255, 255, 0.42), inset 0 0 0 1px rgba(245, 208, 254, 0.6)",
     },
     angry: {
-      bg: "radial-gradient(circle at 34% 26%, #ef4444 0%, #b91c1c 36%, #5c0b16 70%, #24040a 100%)",
+      bg: "radial-gradient(circle at 34% 26%, #fda4af 0%, #f43f5e 42%, #dc2626 85%)",
       bounce:
-        "radial-gradient(ellipse 80% 38% at 50% 96%, rgba(251, 113, 133, 0.62) 0%, rgba(220, 38, 38, 0.3) 45%, transparent 72%)",
-      halo: "radial-gradient(circle, rgba(220, 38, 38, 0.7) 0%, rgba(127, 29, 29, 0.35) 55%, transparent 75%)",
+        "radial-gradient(ellipse 80% 38% at 50% 95%, rgba(254, 226, 226, 0.8) 0%, rgba(248, 113, 113, 0.4) 45%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(244, 63, 94, 0.62) 0%, rgba(220, 38, 38, 0.3) 55%, transparent 75%)",
       shadow:
-        "inset 0 -9px 18px rgba(248, 113, 113, 0.55), inset 0 2px 9px rgba(254, 202, 202, 0.2), inset 0 0 0 1px rgba(248, 113, 113, 0.55)",
+        "inset 0 -9px 18px rgba(254, 226, 226, 0.65), inset 0 3px 10px rgba(255, 255, 255, 0.32), inset 0 0 0 1px rgba(254, 202, 202, 0.6)",
     },
   },
   light: {
     idle: {
-      bg: "radial-gradient(circle at 34% 26%, #818cf8 0%, #4f46e5 38%, #2563eb 74%, #1e40af 100%)",
+      bg: "radial-gradient(circle at 34% 26%, #a5b4fc 0%, #60a5fa 44%, #3b82f6 82%, #2563eb 100%)",
       bounce:
-        "radial-gradient(ellipse 82% 40% at 50% 95%, rgba(219, 234, 254, 0.9) 0%, rgba(129, 140, 248, 0.4) 48%, transparent 74%)",
-      halo: "radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, rgba(99, 102, 241, 0.2) 55%, transparent 75%)",
+        "radial-gradient(ellipse 82% 40% at 50% 95%, rgba(239, 246, 255, 0.94) 0%, rgba(165, 180, 252, 0.45) 48%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, rgba(129, 140, 248, 0.2) 55%, transparent 75%)",
       shadow:
-        "inset 0 -8px 16px rgba(219, 234, 254, 0.72), inset 0 3px 10px rgba(255, 255, 255, 0.42), 0 12px 28px -8px rgba(37, 99, 235, 0.45)",
+        "inset 0 -8px 16px rgba(239, 246, 255, 0.8), inset 0 3px 10px rgba(255, 255, 255, 0.5), 0 12px 26px -8px rgba(59, 130, 246, 0.42)",
     },
     cute: {
-      bg: "radial-gradient(circle at 34% 26%, #a5b4fc 0%, #6366f1 40%, #ec4899 95%)",
+      bg: "radial-gradient(circle at 34% 26%, #ddd6fe 0%, #a5b4fc 42%, #f472b6 95%)",
       bounce:
-        "radial-gradient(ellipse 82% 42% at 50% 95%, rgba(252, 231, 243, 0.88) 0%, rgba(244, 114, 182, 0.42) 48%, transparent 74%)",
-      halo: "radial-gradient(circle, rgba(236, 72, 153, 0.42) 0%, rgba(129, 140, 248, 0.24) 55%, transparent 75%)",
+        "radial-gradient(ellipse 82% 42% at 50% 95%, rgba(253, 242, 248, 0.92) 0%, rgba(249, 168, 212, 0.45) 48%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(244, 114, 182, 0.42) 0%, rgba(165, 180, 252, 0.24) 55%, transparent 75%)",
       shadow:
-        "inset 0 -8px 16px rgba(252, 231, 243, 0.7), inset 0 3px 10px rgba(255, 255, 255, 0.45), 0 12px 28px -8px rgba(236, 72, 153, 0.4)",
+        "inset 0 -8px 16px rgba(253, 242, 248, 0.78), inset 0 3px 10px rgba(255, 255, 255, 0.5), 0 12px 26px -8px rgba(236, 72, 153, 0.36)",
     },
     angry: {
-      bg: "radial-gradient(circle at 34% 26%, #fb7185 0%, #ef4444 42%, #b91c1c 85%)",
+      bg: "radial-gradient(circle at 34% 26%, #fecdd3 0%, #fb7185 44%, #ef4444 90%)",
       bounce:
-        "radial-gradient(ellipse 80% 38% at 50% 95%, rgba(254, 226, 226, 0.82) 0%, rgba(248, 113, 113, 0.38) 45%, transparent 74%)",
-      halo: "radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, rgba(251, 113, 133, 0.22) 55%, transparent 75%)",
+        "radial-gradient(ellipse 80% 38% at 50% 95%, rgba(255, 241, 242, 0.88) 0%, rgba(253, 164, 175, 0.4) 45%, transparent 74%)",
+      halo: "radial-gradient(circle, rgba(244, 63, 94, 0.42) 0%, rgba(251, 113, 133, 0.22) 55%, transparent 75%)",
       shadow:
-        "inset 0 -8px 16px rgba(254, 226, 226, 0.65), inset 0 3px 10px rgba(255, 255, 255, 0.35), 0 12px 28px -8px rgba(220, 38, 38, 0.45)",
+        "inset 0 -8px 16px rgba(255, 241, 242, 0.72), inset 0 3px 10px rgba(255, 255, 255, 0.4), 0 12px 26px -8px rgba(239, 68, 68, 0.38)",
     },
   },
 };
@@ -485,17 +485,34 @@ const PortfolioAssistant = () => {
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-      inputRef.current?.focus();
     }
   }, [messages, isTyping, isOpen]);
 
+  // Only auto-focus on desktop fine-pointer devices so the mobile keyboard stays closed on open
   useEffect(() => {
     if (!isOpen) return;
+    const isDesktop = window.matchMedia(
+      "(min-width: 768px) and (pointer: fine)"
+    ).matches;
+    if (isDesktop) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e) => {
       if (e.key === "Escape") setIsOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -602,6 +619,15 @@ const PortfolioAssistant = () => {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
+      {/* Mobile backdrop so tapping outside closes Edith */}
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="sm:hidden fixed inset-0 bg-slate-900/30 dark:bg-slate-950/55 backdrop-blur-[2px] -z-10"
+        />
+      )}
+
       {/* Chat Panel */}
       {isOpen && (
         <div
@@ -656,7 +682,7 @@ const PortfolioAssistant = () => {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3.5 text-xs sm:text-[13px]">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3.5 text-xs sm:text-[13px]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
