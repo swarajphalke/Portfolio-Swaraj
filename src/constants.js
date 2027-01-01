@@ -57,6 +57,7 @@ import lotteryLogo from "./assets/work_logo/lottery.png";
 import todolistLogo from "./assets/work_logo/todo_list.png";
 import notetakerLogo from "./assets/work_logo/note_taker.png";
 import swarioLogo from "./assets/work_logo/swario.png";
+import relayLogo from "./assets/work_logo/relay.jpg";
 
 export const navItems = [
   { id: "about", label: "About" },
@@ -294,6 +295,24 @@ export const education = [
 ];
 
 export const projects = [
+  {
+    id: 7,
+    title: "Relay — Helpdesk & SLA Platform",
+    description:
+      "Multi-tenant B2B helpdesk and SLA management platform built with .NET 9 Clean Architecture (ASP.NET Core, EF Core, SQL Server, SignalR, Hangfire) and React 19 + TypeScript. Features tenant isolation, RBAC, real-time ticket updates, automated SLA breach jobs, and JWT refresh token rotation.",
+    image: relayLogo,
+    tags: [
+      ".NET 9",
+      "ASP.NET Core",
+      "EF Core",
+      "SQL Server",
+      "SignalR",
+      "Hangfire",
+      "React + TS",
+    ],
+    github: "https://github.com/swarajphalke/Relay",
+    webapp: "https://relay-seven-black.vercel.app",
+  },
   {
     id: 0,
     title: "Swario — Real-Time Chat App",

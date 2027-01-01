@@ -219,9 +219,9 @@ const RULES = [
         .map((p) => `• **${p.title}** — ${p.tags.slice(0, 3).join(", ")}`)
         .join("\n");
       return {
-        text: `Swaraj has **${projects.length} featured projects**. Some highlights:\n${summary}\n\nHis flagship **.NET** project is **Swario** (real-time WebSocket chat using ASP.NET Core, SignalR & React).`,
+        text: `Swaraj has **${projects.length} featured projects**. Some highlights:\n${summary}\n\nHis flagship **.NET 9** project is **Relay** — a multi-tenant B2B helpdesk & SLA management platform with SignalR, Hangfire, and React + TypeScript.`,
         actions: [{ label: "Explore Projects", type: "scroll", target: "projects" }],
-        suggestions: ["Tell me about Swario", "Code Reviewer", "How to contact?"],
+        suggestions: ["Tell me about Relay", "Tell me about Swario", "How to contact?"],
       };
     },
   },

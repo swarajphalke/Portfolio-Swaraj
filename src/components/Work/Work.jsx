@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { FiArrowUpRight, FiGithub, FiExternalLink, FiX } from "react-icons/fi";
 import { projects } from "../../constants";
 import SectionHeading from "../SectionHeading";
@@ -8,7 +9,13 @@ const Work = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const handleOpenModal = (project) => setSelectedProject(project);
-  const handleCloseModal = () => setSelectedProject(null);
+  const handleCloseModal = () => {
+    if (window.history.state?.projectModal !== undefined) {
+      window.history.back();
+    } else {
+      setSelectedProject(null);
+    }
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -16,14 +23,23 @@ const Work = () => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
+    // Push a lightweight history entry so browser Back closes the modal instead of leaving the page
+    window.history.pushState({ projectModal: selectedProject.id }, "");
+
     const handleKeyDown = (e) => {
       if (e.key === "Escape") handleCloseModal();
     };
+    const handlePopState = () => {
+      setSelectedProject(null);
+    };
+
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("popstate", handlePopState);
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("popstate", handlePopState);
     };
   }, [selectedProject]);
 
@@ -99,93 +115,95 @@ const Work = () => {
         ))}
       </div>
 
-      {/* Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-modal-title"
-          onClick={handleCloseModal}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 dark:bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto"
-        >
+      {/* Modal rendered via portal above Navbar & Edith */}
+      {selectedProject &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative glass-card border-blue-500/25 rounded-2xl w-full max-w-2xl mx-auto my-8 overflow-hidden animate-modal-in bg-white dark:bg-[#0e1424]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            onClick={handleCloseModal}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/50 dark:bg-slate-950/85 backdrop-blur-md p-4 sm:p-6"
           >
-            {/* Top gradient bar */}
             <div
-              aria-hidden="true"
-              className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"
-            />
-
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={handleCloseModal}
-              aria-label="Close project details"
-              className="absolute top-4 right-4 z-10 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 transition bg-white/90 dark:bg-slate-950/75 border border-slate-300 dark:border-slate-700 rounded-full w-9 h-9 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              onClick={(e) => e.stopPropagation()}
+              className="relative glass-card border-blue-500/25 rounded-2xl w-full max-w-xl overflow-hidden animate-modal-in bg-white dark:bg-[#0e1424]"
             >
-              <FiX size={18} />
-            </button>
-
-            {/* Image */}
-            <div className="w-full bg-slate-100 dark:bg-slate-950/60 flex justify-center p-5 sm:p-6">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="max-h-[280px] w-full object-contain rounded-xl shadow-lg"
+              {/* Top gradient bar */}
+              <div
+                aria-hidden="true"
+                className="h-[2px] w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-sky-400"
               />
-            </div>
 
-            {/* Details */}
-            <div className="p-6 sm:p-7">
-              <h3
-                id="project-modal-title"
-                className="font-display text-2xl font-bold text-slate-900 dark:text-slate-50 mb-3"
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                aria-label="Close project details"
+                className="absolute top-3 right-3 z-10 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-300 transition bg-white/95 dark:bg-slate-950/85 border border-slate-300 dark:border-slate-700 rounded-full w-8 h-8 flex items-center justify-center shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
-                {selectedProject.title}
-              </h3>
-              <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mb-5 leading-relaxed">
-                {selectedProject.description}
-              </p>
+                <FiX size={16} />
+              </button>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mb-6">
-                {selectedProject.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono bg-blue-500/10 border border-blue-500/20 text-xs text-blue-700 dark:text-blue-200 rounded-md px-2.5 py-1"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              {/* Image */}
+              <div className="w-full bg-slate-100 dark:bg-slate-950/60 flex justify-center p-3 sm:p-5">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="max-h-[165px] sm:max-h-[225px] w-full object-contain rounded-xl shadow-md"
+                />
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={selectedProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-500/40 text-slate-900 dark:text-slate-100 px-4 py-3 rounded-xl text-sm font-semibold transition"
+              {/* Details */}
+              <div className="p-4 sm:p-6">
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 mb-2"
                 >
-                  <FiGithub size={16} aria-hidden="true" />
-                  <span>View Source</span>
-                </a>
-                <a
-                  href={selectedProject.webapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.5)] text-white px-4 py-3 rounded-xl text-sm font-semibold transition"
-                >
-                  <FiExternalLink size={16} aria-hidden="true" />
-                  <span>Live Demo</span>
-                </a>
+                  {selectedProject.title}
+                </h3>
+                <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mb-4 leading-relaxed">
+                  {selectedProject.description}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {selectedProject.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono bg-blue-500/10 border border-blue-500/20 text-[10.5px] sm:text-xs text-blue-700 dark:text-blue-200 rounded-md px-2 py-0.5"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-row gap-2.5 sm:gap-3">
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-500/40 text-slate-900 dark:text-slate-100 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition"
+                  >
+                    <FiGithub size={15} aria-hidden="true" />
+                    <span>View Source</span>
+                  </a>
+                  <a
+                    href={selectedProject.webapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.5)] text-white px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition"
+                  >
+                    <FiExternalLink size={15} aria-hidden="true" />
+                    <span>Live Demo</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
